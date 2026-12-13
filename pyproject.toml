@@ -4,20 +4,43 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sethucms"
-version = "0.0.0"
-description = "Python client for the SethuCMS API"
+version = "0.1.0"
+description = "Python client for the SethuCMS API. List, filter, page and write records in any connected database."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
+keywords = ["cms", "api-client", "database", "headless-cms", "sethucms"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
 dependencies = []          # standard library only
+
+[project.urls]
+Homepage = "https://github.com/SethuCMS/sdk-python"
+Repository = "https://github.com/SethuCMS/sdk-python"
+Issues = "https://github.com/SethuCMS/sdk-python/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "fastapi>=0.110", "httpx>=0.27", "beautifulsoup4>=4.12"]
-# The automation package (src/sethucms_automation). The client above stays dependency-free.
-automation = ["fastapi>=0.110", "uvicorn>=0.29", "beautifulsoup4>=4.12", "playwright>=1.44", "psycopg[binary]>=3.1", "anthropic>=0.30"]
 
+# Only the client is published. src/sethucms_automation stays in the repository: it
+# needs heavy optional packages and is not part of the client's promise.
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["sethucms"]
+
+[tool.setuptools.package-data]
+sethucms = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
